@@ -36,6 +36,10 @@ test("initializes Sentry when VITE_SENTRY_DSN is set", async () => {
   await import("./main.jsx");
 
   expect(sentryInit).toHaveBeenCalledWith(
-    expect.objectContaining({ dsn, environment: expect.any(String) }),
+    expect.objectContaining({
+      dsn,
+      environment: expect.any(String),
+      dataCollection: { userInfo: false },
+    }),
   );
 });
